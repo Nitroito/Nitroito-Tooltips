@@ -24,11 +24,16 @@ import java.util.List;
 @Mixin(GuiGraphicsExtractor.class)
 public abstract class GuiGraphicsExtractorMixin {
     @Inject(method = "tooltip", at = @At("HEAD"))
-    private void tooltip(Font textRenderer, List<ClientTooltipComponent> components, int x, int y, ClientTooltipPositioner positioner, @Nullable Identifier texture, CallbackInfo ci) {
+    //private void tooltip(Font textRenderer, List<ClientTooltipComponent> components, int x, int y, ClientTooltipPositioner positioner, @Nullable Identifier texture, CallbackInfo ci) {
+    private void tooltip(final Font font, final List<ClientTooltipComponent> components, final int x, final int y, final ClientTooltipPositioner positioner, final @Nullable Identifier style, boolean extraSpaceAfterFirstLine, CallbackInfo ci) {
+
         if (components == null || components.isEmpty() || TooltipsGlobals.getStack().isEmpty()) return;
+        if (!(components.getFirst() instanceof ClientTextTooltip)) return;
+
         ItemStack currentStack =  TooltipsGlobals.getStack();
         Component headerComponent = ClientTextTooltipVisitor.getComponent(((ClientTextTooltip)components.getFirst()).text);
         Component stackComponent = ClientTextTooltipVisitor.getComponent(currentStack.getStyledHoverName().getVisualOrderText());
+
         if (headerComponent.equals(stackComponent)) try {
             // ======================================== WARNING ========================================
             // We have to use a Try-Catch block to avoid the game crashing on "Recipe Book" screen

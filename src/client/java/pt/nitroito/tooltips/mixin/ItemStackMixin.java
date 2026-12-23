@@ -4,6 +4,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -31,7 +32,8 @@ public abstract class ItemStackMixin {
     }
 
     @Inject(method = "addToTooltip",at = @At("HEAD"))
-    public <T extends TooltipProvider> void addToTooltip(final DataComponentType<T> type, final TooltipContext context, final TooltipDisplay display, final Consumer<Component> consumer, final TooltipFlag flag, CallbackInfo ci){
+    public <T extends TooltipProvider> void addToTooltip(final DataComponentType<T> type, final TooltipProvider.Getter<T> tooltipGetter, final Item.TooltipContext context, final TooltipDisplay display, final Consumer<Component> consumer, final TooltipFlag flag, CallbackInfo ci){
+    //public <T extends TooltipProvider> void addToTooltip(final DataComponentType<T> type, final TooltipContext context, final TooltipDisplay display, final Consumer<Component> consumer, final TooltipFlag flag, CallbackInfo ci){
         TooltipsGlobals.setDataComponentType(BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(type));
     }
 }

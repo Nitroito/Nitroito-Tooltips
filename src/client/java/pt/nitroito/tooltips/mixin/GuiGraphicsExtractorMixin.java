@@ -8,11 +8,12 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositione
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import pt.nitroito.tooltips.Tooltips;
 import pt.nitroito.tooltips.TooltipsConfig;
 import pt.nitroito.tooltips.TooltipsGlobals;
 import pt.nitroito.tooltips.component.*;
@@ -25,13 +26,12 @@ import java.util.List;
 public abstract class GuiGraphicsExtractorMixin {
     @Inject(method = "tooltip", at = @At("HEAD"))
     //private void tooltip(Font textRenderer, List<ClientTooltipComponent> components, int x, int y, ClientTooltipPositioner positioner, @Nullable Identifier texture, CallbackInfo ci) {
-    private void tooltip(final Font font, final List<ClientTooltipComponent> components, final int x, final int y, final ClientTooltipPositioner positioner, final @Nullable Identifier style, boolean extraSpaceAfterFirstLine, CallbackInfo ci) {
-
-        if (components == null || components.isEmpty() || TooltipsGlobals.getStack().isEmpty()) return;
-        if (!(components.getFirst() instanceof ClientTextTooltip)) return;
+    private void tooltip(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, int linesBeforeExtraSpace, CallbackInfo ci) {
+        if (lines == null || lines.isEmpty() || TooltipsGlobals.getStack().isEmpty()) return;
+        if (!(lines.getFirst() instanceof ClientTextTooltip)) return;
 
         ItemStack currentStack =  TooltipsGlobals.getStack();
-        Component headerComponent = ClientTextTooltipVisitor.getComponent(((ClientTextTooltip)components.getFirst()).text);
+        Component headerComponent = ClientTextTooltipVisitor.getComponent(((ClientTextTooltip)lines.getFirst()).text);
         Component stackComponent = ClientTextTooltipVisitor.getComponent(currentStack.getStyledHoverName().getVisualOrderText());
 
         if (headerComponent.equals(stackComponent)) try {
@@ -40,11 +40,11 @@ public abstract class GuiGraphicsExtractorMixin {
             // because "components" collection is Immutable on that screen
             // =========================================================================================
             // HEADER
-            components.set(0, new HeaderTooltipComponent(currentStack));
+            lines.set(0, new HeaderTooltipComponent(currentStack));
             // ======================================== NOTE ===========================================
             // This block must after "header" to avoid removal of the first entry on some modded items!!
             // MODS FOUND > Waystones
-            components.removeIf(component ->
+            lines.removeIf(component ->
                 component instanceof ClientTextTooltip textTooltip && (
                     (TooltipsConfig.removeCreativeTabNames && UtilsMisc.isCreativeGroup(textTooltip)) ||
                     (TooltipsConfig.removeEmptyLines && (UtilsMisc.isEmptyLine(textTooltip))) ||
@@ -53,33 +53,36 @@ public abstract class GuiGraphicsExtractorMixin {
             );
             // MAP
             if (MapTooltipComponent.includeMapTooltipComponent(currentStack))
-                components.add(1, new MapTooltipComponent(currentStack));
+                lines.add(1, new MapTooltipComponent(currentStack));
             // BANNER PATTERNS (Banner & Shield)
             if (BannerTooltipComponent.includeBannerTooltipComponent(currentStack))
-                components.add(1, new BannerTooltipComponent(currentStack));
+                lines.add(1, new BannerTooltipComponent(currentStack));
             // PAINTING
             if (PaintingTooltipComponent.includePaintingTooltipComponent(currentStack))
-                components.add(1, new PaintingTooltipComponent(currentStack));
+                lines.add(1, new PaintingTooltipComponent(currentStack));
             // BUCKET ENTITY
             if (BucketEntityTooltipComponent.includeBucketEntityTooltipComponent(currentStack))
-                components.add(1, new BucketEntityTooltipComponent(currentStack));
+                lines.add(1, new BucketEntityTooltipComponent(currentStack));
             // BEES & HONEY
             if (BeesTooltipComponent.includeBeesTooltipComponent(currentStack))
-                components.add(1, new BeesTooltipComponent(currentStack));
+                lines.add(1, new BeesTooltipComponent(currentStack));
             // EFFECTS (Food, SuspiciousStew, Potion, TipperArrow & OminousBottle)
             if (EffectsTooltipComponent.includeEffectsTooltipComponent(currentStack))
-                components.add(1, new EffectsTooltipComponent(currentStack));
+                lines.add(1, new EffectsTooltipComponent(currentStack));
             // FOOD NUTRITION
             if (FoodTooltipComponent.includeFoodTooltipComponent(currentStack))
-                components.add(1, new FoodTooltipComponent(currentStack));
+                lines.add(1, new FoodTooltipComponent(currentStack));
             // ARMOR TRIM
             if (ArmorTrimTooltipComponent.includeArmorTrimTooltipComponent(currentStack))
-                components.add(1, new ArmorTrimTooltipComponent(currentStack));
+                lines.add(1, new ArmorTrimTooltipComponent(currentStack));
+            // CHARGED PROJECTILES
+            if (ChargedProjectilesTooltipComponent.includeChargedProjectilesTooltipComponent(currentStack))
+                lines.add(1, new ChargedProjectilesTooltipComponent(currentStack));
             // DURABILITY
             if (DurabilityTooltipComponent.includeDurabilityTooltipComponent(currentStack))
-                components.add(1, new DurabilityTooltipComponent(currentStack));
+                lines.add(1, new DurabilityTooltipComponent(currentStack));
             // FOOTER
-            components.add(new FooterTooltipComponent(currentStack));
+            lines.add(new FooterTooltipComponent(currentStack));
         }catch (Exception _){}
         TooltipsGlobals.setStack(ItemStack.EMPTY);
     }

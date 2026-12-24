@@ -4,8 +4,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.MapRenderer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -96,14 +96,14 @@ public class MapTooltipComponent implements CustomTooltipComponent {
         if (!this.mapDecorations.decorations().values().isEmpty() && TooltipsConfig.mapShowCoordinates) {
             Entry mapMarker = this.mapDecorations.decorations().values().stream().toList().getFirst();
             Identifier markerIcon = Identifier.withDefaultNamespace("map/decorations/"+ mapMarker.type().value().assetId().getPath());
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, markerIcon, x, posY+1, ICON_SIZE, ICON_SIZE);
+            graphics.blitSprite(GuiPipeline.TEXTURED, markerIcon, x, posY+1, ICON_SIZE, ICON_SIZE);
             graphics.text(font, getMapMarkerComponent(mapMarker), x+ICON_SIZE+ICON_MARGIN, posY+1, -1, true);
         }
     }
 
     private void renderMapPreview(GuiGraphicsExtractor graphics, int x, int y) {
         Identifier mapBackground = Identifier.withDefaultNamespace("map/map_background_checkerboard");
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, mapBackground, x, y, MAP_BACKGROUND_SIZE, MAP_BACKGROUND_SIZE);
+        graphics.blitSprite(GuiPipeline.TEXTURED, mapBackground, x, y, MAP_BACKGROUND_SIZE, MAP_BACKGROUND_SIZE);
         MapRenderer mapRenderer = Minecraft.getInstance().getMapRenderer();
         MapRenderState renderState = new MapRenderState();
         mapRenderer.extractRenderState(this.mapId, this.mapSavedData, renderState);

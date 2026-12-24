@@ -7,6 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.component.TooltipProvider;
@@ -25,8 +26,13 @@ public abstract class ItemStackMixin {
     @Unique private final ItemStack self =(ItemStack)(Object)this;
 
     @Inject(method = "addDetailsToTooltip",at = @At("HEAD"))
-	public void addDetailsToTooltip(final TooltipContext context, final TooltipDisplay display, @Nullable final Player player, final TooltipFlag tooltipFlag, final Consumer<Component> builder, CallbackInfo ci){
-        TooltipsGlobals.setStack(self);
+	public void addDetailsToTooltip(final TooltipContext context, final TooltipDisplay display, @Nullable final Player player, final TooltipFlag tooltipFlag, final Consumer<Component> builder, CallbackInfo ci) {
+        if (!TooltipsGlobals.getStack().is(Items.CROSSBOW) && !self.is(Items.ARROW)) {
+            TooltipsGlobals.setStack(self);
+            TooltipsGlobals.setStackProjectile(ItemStack.EMPTY);
+        }else{
+            TooltipsGlobals.setStackProjectile(self);
+        }
         TooltipsGlobals.setTooltipFlag(tooltipFlag);
         TooltipsGlobals.setTooltipContext(context);
     }

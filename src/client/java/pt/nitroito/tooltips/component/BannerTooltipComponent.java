@@ -4,7 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -76,13 +76,13 @@ public class BannerTooltipComponent implements CustomTooltipComponent {
             //SPRITE: Banner
             if (TooltipsConfig.bannerPatternShowIcons) {
                 Identifier bannerIcon = Identifier.fromNamespaceAndPath(Tooltips.MOD_ID, "banner/"+this.baseColor.getName()+"_banner");
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, bannerIcon, posX, posY, ICON_SIZE/2, ICON_SIZE-1);
+                graphics.blitSprite(GuiPipeline.TEXTURED, bannerIcon, posX, posY, ICON_SIZE/2, ICON_SIZE-1);
                 posX += ICON_SIZE/2 + ICON_SPACING + 1;
             }
             //TEXT: Banner Name
             MutableComponent componentBannerName = Component.translatable("block.minecraft."+this.baseColor.getName()+"_banner");
             if (TooltipsConfig.bannerPatternStyle==TooltipsConfig.BannerPatternStyle.COLORED_TEXT) {
-                int bannerColor = this.baseColor.getTextColor();
+                int bannerColor = UtilsGraphics.dyeColorToRgb(this.baseColor);
                 if (this.baseColor.equals(DyeColor.GREEN)) bannerColor = UtilsGraphics.DARK_GREEN;
                 if (this.baseColor.equals(DyeColor.BLACK)) bannerColor = UtilsGraphics.LIGHT_BLACK;
                 graphics.text(font, componentBannerName.withColor(bannerColor), posX, posY, -1, true);
@@ -101,17 +101,17 @@ public class BannerTooltipComponent implements CustomTooltipComponent {
                 if (TooltipsConfig.bannerPatternShowIcons) {
                     //SPRITE: Dye Color
                     Identifier colorIcon = Identifier.withDefaultNamespace("item/"+layer.color().getName()+"_dye");
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, colorIcon, posX, posY, ICON_SIZE-1, ICON_SIZE-1);
+                    graphics.blitSprite(GuiPipeline.TEXTURED, colorIcon, posX, posY, ICON_SIZE-1, ICON_SIZE-1);
                     posX += ICON_SIZE;
                     //SPRITE: Banner Pattern
                     Identifier bannerKey = Identifier.parse(layer.pattern().getRegisteredName());
                     Identifier bannerIcon = Identifier.fromNamespaceAndPath(Tooltips.MOD_ID, "banner_pattern/"+bannerKey.getPath());
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, bannerIcon, posX, posY, ICON_SIZE/2, ICON_SIZE-1);
+                    graphics.blitSprite(GuiPipeline.TEXTURED, bannerIcon, posX, posY, ICON_SIZE/2, ICON_SIZE-1);
                     posX += ICON_SIZE/2 + ICON_SPACING + 1;
                 }
                 //TEXT: Layer Description
                 if (TooltipsConfig.bannerPatternStyle==TooltipsConfig.BannerPatternStyle.COLORED_TEXT) {
-                    int layerColor = layer.color().getTextColor();
+                    int layerColor = UtilsGraphics.dyeColorToRgb(layer.color());
                     if (layer.color().equals(DyeColor.GREEN)) layerColor = UtilsGraphics.DARK_GREEN;
                     if (layer.color().equals(DyeColor.BLACK)) layerColor = UtilsGraphics.LIGHT_BLACK;
                     graphics.text(font, layer.description().withColor(layerColor), posX, posY, -1, true);

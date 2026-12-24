@@ -54,5 +54,6 @@
   "nitroito_tooltips.tooltip.map.dimension": "Dimension",
   "nitroito_tooltips.tooltip.painting.title": "Title",
   "nitroito_tooltips.tooltip.painting.size": "Size",
-  "nitroito_tooltips.tooltip.armor_trim": "Armor Trim Upgrade"
+  "nitroito_tooltips.tooltip.armor_trim": "Armor Trim Upgrade",
+  "nitroito_tooltips.tooltip.projectile": "Projectile"
 }

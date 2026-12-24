@@ -22,6 +22,7 @@ import pt.nitroito.tooltips.Tooltips;
 import pt.nitroito.tooltips.TooltipsConfig;
 import pt.nitroito.tooltips.TooltipsGlobals;
 import pt.nitroito.tooltips.model.BucketEntityModel;
+import pt.nitroito.tooltips.utils.UtilsGraphics;
 import pt.nitroito.tooltips.utils.UtilsString;
 
 import java.util.List;
@@ -131,10 +132,10 @@ public class BucketEntityTooltipComponent implements CustomTooltipComponent {
         int axolotlVariantId = axolotlVariant!=null ? axolotlVariant.getId() : -1;
         MutableComponent result = Component.translatable(Tooltips.MOD_ID+".tooltip.entity.variant").append(": ").withStyle(ChatFormatting.GRAY);
         switch (axolotlVariantId) {
-            case 0 -> {return result.append(Component.literal("Lucy").withColor(DyeColor.PINK.getTextColor()));}
-            case 1 -> {return result.append(Component.literal("Wild").withColor(DyeColor.BROWN.getTextColor()));}
+            case 0 -> {return result.append(Component.literal("Lucy").withColor(UtilsGraphics.dyeColorToRgb(DyeColor.PINK)));}
+            case 1 -> {return result.append(Component.literal("Wild").withColor(UtilsGraphics.dyeColorToRgb(DyeColor.BROWN)));}
             case 2 -> {return result.append(Component.literal("Gold").withStyle(ChatFormatting.GOLD));}
-            case 3 -> {return result.append(Component.literal("Cyan").withColor(DyeColor.CYAN.getTextColor()));}
+            case 3 -> {return result.append(Component.literal("Cyan").withColor(UtilsGraphics.dyeColorToRgb(DyeColor.CYAN)));}
             case 4 -> {return result.append(Component.literal("Blue").withStyle(ChatFormatting.BLUE));}
             default -> {return result.append(Component.literal("<Unknown>").withStyle(ChatFormatting.DARK_GRAY));}
         }
@@ -190,9 +191,9 @@ public class BucketEntityTooltipComponent implements CustomTooltipComponent {
         if (pattern==null || baseColor==null || patternColor==null) return Component.empty();
         return pattern.displayName().copy().withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
             .append(Component.literal(" (").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)))
-            .append(Component.literal(UtilsString.titleCase(baseColor.getName())).withStyle(Style.EMPTY.withColor(baseColor.getTextColor())))
+            .append(Component.literal(UtilsString.titleCase(baseColor.getName())).withStyle(Style.EMPTY.withColor(UtilsGraphics.dyeColorToRgb(baseColor))))
             .append(Component.literal(", ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)))
-            .append(Component.literal(UtilsString.titleCase(patternColor.getName())).withStyle(Style.EMPTY.withColor(patternColor.getTextColor())))
+            .append(Component.literal(UtilsString.titleCase(patternColor.getName())).withStyle(Style.EMPTY.withColor(UtilsGraphics.dyeColorToRgb(patternColor))))
             .append(Component.literal(")").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)));
     }
 

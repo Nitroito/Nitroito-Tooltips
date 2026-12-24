@@ -83,7 +83,7 @@ public abstract class ItemEnchantmentsMixin {
         if (enchantmentLevel==enchantmentMaxLevel)
             return result.setStyle(Style.EMPTY.withColor(ChatFormatting.GOLD));
         if (enchantmentLevel>enchantmentMaxLevel)
-            return result.setStyle(Style.EMPTY.withColor(DyeColor.ORANGE.getTextColor()));
+            return result.setStyle(Style.EMPTY.withColor(UtilsGraphics.dyeColorToRgb(DyeColor.ORANGE)));
         return result.setStyle(Style.EMPTY.withColor(ChatFormatting.GRAY));
     }
 

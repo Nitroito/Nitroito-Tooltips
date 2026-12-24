@@ -3,6 +3,7 @@ package pt.nitroito.tooltips.component;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -83,7 +84,7 @@ public class DurabilityTooltipComponent implements CustomTooltipComponent {
                 int offset = Math.round(((float)damageLeft/maxDamage)*BAR_WIDTH);
                 UtilsGraphics.horizontalGradient(graphics, x1, y, BAR_WIDTH, barHeight, UtilsGraphics.RED, UtilsGraphics.ORANGE, UtilsGraphics.GREEN);
                 graphics.fill(x1+offset, y, x2, y2, 0xFF111111);
-                graphics.outline(x1, y, BAR_WIDTH, barHeight, DyeColor.LIGHT_GRAY.getTextColor());
+                graphics.outline(x1, y, BAR_WIDTH, barHeight, UtilsGraphics.dyeColorToRgb(DyeColor.LIGHT_GRAY));
             }
         }
     }

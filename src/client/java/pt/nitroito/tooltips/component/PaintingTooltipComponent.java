@@ -4,7 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Holder;
@@ -115,7 +115,7 @@ public class PaintingTooltipComponent implements CustomTooltipComponent {
         Identifier textureIdentifier = Identifier.withDefaultNamespace("textures/atlas/paintings.png");
         TextureAtlas textureAtlas = (TextureAtlas)Minecraft.getInstance().getTextureManager().getTexture(textureIdentifier);
         TextureAtlasSprite paintingSprite = textureAtlas.getSprite(this.paintingVariant.assetId());
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, paintingSprite, x, y, paintingWidth, paintingHeight);
+        graphics.blitSprite(GuiPipeline.TEXTURED, paintingSprite, x, y, paintingWidth, paintingHeight);
     }
 
     public static boolean includePaintingTooltipComponent(ItemStack stack){

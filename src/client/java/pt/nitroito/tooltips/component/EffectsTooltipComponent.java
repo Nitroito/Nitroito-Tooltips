@@ -3,7 +3,7 @@ package pt.nitroito.tooltips.component;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -91,7 +91,7 @@ public class EffectsTooltipComponent implements CustomTooltipComponent {
                 MutableComponent effectComponent = getEffectComponent(effectEntry);
                 if (TooltipsConfig.effectsShowIcons) {
                     Identifier effectIcon = getMobEffectSprite(effectEntry.effect.getEffect());
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, effectIcon, x, posY, ICON_SIZE, ICON_SIZE);
+                    graphics.blitSprite(GuiPipeline.TEXTURED, effectIcon, x, posY, ICON_SIZE, ICON_SIZE);
                 }
                 graphics.text(font, effectComponent, x+iconOffset, posY, -1, true);
                 posY += font.lineHeight+1;

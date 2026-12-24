@@ -8,6 +8,7 @@
     "BannerPatternLayersMixin",
     "BeesMixin",
     "BlockItemStatePropertiesMixin",
+    "ChargedProjectilesMixin",
     "GuiGraphicsExtractorMixin",
     "HangingEntityItemMixin",
     "ItemEnchantmentsMixin",

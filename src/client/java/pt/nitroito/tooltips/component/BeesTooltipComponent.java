@@ -3,7 +3,7 @@ package pt.nitroito.tooltips.component;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -77,9 +77,9 @@ public class BeesTooltipComponent implements CustomTooltipComponent {
         }
         if (TooltipsConfig.beeInformationStyle==TooltipsConfig.BeeInformationStyle.ICONS) {
             for (int i=0; i<MAX_BEE_COUNT; i++)
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, i<beeCount ? BEE : BEE_GRAY, x1+(i*ICON_SIZE), y, ICON_SIZE, ICON_SIZE);
+                graphics.blitSprite(GuiPipeline.TEXTURED, i<beeCount ? BEE : BEE_GRAY, x1+(i*ICON_SIZE), y, ICON_SIZE, ICON_SIZE);
             for (int i=0; i<MAX_HONEY_LEVELS; i++)
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, i<honeyLevel ? HONEY : HONEY_GRAY, x2+(i*ICON_SIZE), y2, ICON_SIZE, ICON_SIZE);
+                graphics.blitSprite(GuiPipeline.TEXTURED, i<honeyLevel ? HONEY : HONEY_GRAY, x2+(i*ICON_SIZE), y2, ICON_SIZE, ICON_SIZE);
         }
     }
 

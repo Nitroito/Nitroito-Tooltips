@@ -3,7 +3,7 @@ package pt.nitroito.tooltips.component;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -16,6 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import pt.nitroito.tooltips.Tooltips;
 import pt.nitroito.tooltips.TooltipsConfig;
+import pt.nitroito.tooltips.utils.UtilsGraphics;
+
 import java.text.*;
 import java.util.*;
 
@@ -68,11 +70,11 @@ public class FoodTooltipComponent implements CustomTooltipComponent {
         if (TooltipsConfig.foodNutritionStyle==TooltipsConfig.FoodNutritionStyle.ICONS) {
             int maxCount =  foodNutrition/2;
             for (int i=0; i<maxCount; i++) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, NUTRITION, posX, y, ICON_SIZE, ICON_SIZE);
+                graphics.blitSprite(GuiPipeline.TEXTURED, NUTRITION, posX, y, ICON_SIZE, ICON_SIZE);
                 posX += ICON_SIZE;
             }
             if (foodNutrition % 2 != 0)
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, NUTRITION_HALF, posX, y, ICON_SIZE, ICON_SIZE);
+                graphics.blitSprite(GuiPipeline.TEXTURED, NUTRITION_HALF, posX, y, ICON_SIZE, ICON_SIZE);
         }
         posY += font.lineHeight+1;
         graphics.text(font, getSaturationComponent(), x, posY, -1, true);
@@ -88,7 +90,7 @@ public class FoodTooltipComponent implements CustomTooltipComponent {
         MutableComponent result = Component.literal("+"+PERCENTAGE_FORMAT.format(saturationRatio));
         result.append(CommonComponents.space());
         result.append(Component.translatable("effect.minecraft.saturation"));
-        result.setStyle(Style.EMPTY.withColor(DyeColor.CYAN.getTextColor()));
+        result.setStyle(Style.EMPTY.withColor(UtilsGraphics.dyeColorToRgb(DyeColor.CYAN)));
         return result;
     }
 

@@ -16,12 +16,15 @@ public class TooltipsGlobals {
 
 
     private static ItemStack itemStack = ItemStack.EMPTY;
+    private static ItemStack itemStackProjectile = ItemStack.EMPTY;
     private static Identifier dataComponentType;
     private static TooltipFlag tooltipFlag;
     private static TooltipContext tooltipContext;
 
     public static ItemStack getStack() {return itemStack;}
     public static void setStack(ItemStack stack) {itemStack = stack;}
+    public static ItemStack getStackProjectile() {return itemStackProjectile;}
+    public static void setStackProjectile(ItemStack stack) {itemStackProjectile = stack;}
     public static Identifier getDataComponentType() {return dataComponentType;}
     public static void setDataComponentType(Identifier dataType) {dataComponentType = dataType;}
     public static void setTooltipContext(TooltipContext context) {tooltipContext = context;}

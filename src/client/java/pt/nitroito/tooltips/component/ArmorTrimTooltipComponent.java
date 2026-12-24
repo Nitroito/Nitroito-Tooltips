@@ -3,7 +3,7 @@ package pt.nitroito.tooltips.component;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -53,13 +53,13 @@ public class ArmorTrimTooltipComponent implements CustomTooltipComponent {
         if (TooltipsConfig.armorTrimShowIcons){
             Identifier pattern = Identifier.parse(this.armorTrim.pattern().getRegisteredName());
             Identifier patternIcon = Identifier.withDefaultNamespace("item/"+pattern.getPath()+"_armor_trim_smithing_template");
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, patternIcon, posX, posY, ICON_SIZE, ICON_SIZE);
+            graphics.blitSprite(GuiPipeline.TEXTURED, patternIcon, posX, posY, ICON_SIZE, ICON_SIZE);
         }
         graphics.text(font, getPatternComponent(), posX+iconOffset, posY, -1, true);
         posY += font.lineHeight+1;
         if (TooltipsConfig.armorTrimShowIcons){
             Identifier materialIcon = TooltipsGlobals.TRIM_MATERIALS.get(this.armorTrim.material().getRegisteredName());
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, materialIcon, posX, posY, ICON_SIZE, ICON_SIZE);
+            graphics.blitSprite(GuiPipeline.TEXTURED, materialIcon, posX, posY, ICON_SIZE, ICON_SIZE);
         }
         graphics.text(font, getMaterialComponent(), posX+iconOffset, posY, -1, true);
     }
